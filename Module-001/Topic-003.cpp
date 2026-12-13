@@ -1,52 +1,25 @@
 
 // ==========================================
-// 1. LINEAR TIME COMPLEXITY - O(N)
-// ==========================================
-
-// Definition:
-// Linear Time Complexity means the execution
-// time increases proportionally with the input
-// size (N).
-
-// Explanation:
-// If the input size increases, the number of
-// operations also increases proportionally.
-
-// Example:
-// N = 5    -> 5 iterations
-// N = 10   -> 10 iterations
-// N = 100  -> 100 iterations
-
-// Code Example:
-
-for (int i = 0; i < n; i++) {
-    cout << i << endl;
-}
-
-// Time Complexity: O(N)
-
-// Key Points:
-// 1. A single loop running N times is O(N).
-// 2. Each iteration performs a constant amount
-//    of work.
-// 3. More input means more operations.
-
-
-// ==========================================
-// 2. LOGARITHMIC TIME COMPLEXITY - O(log N)
+// LOGARITHMIC TIME COMPLEXITY - O(log N)
 // ==========================================
 
 // Definition:
 // Logarithmic Time Complexity means the number
-// of operations increases very slowly as the
-// input size increases.
+// of operations increases logarithmically as
+// the input size (N) increases.
 
 // Explanation:
 // In each iteration, the input or search space
-// is reduced or increased by a constant factor.
+// is divided or multiplied by a constant factor.
+// As a result, the number of operations grows
+// very slowly compared to the input size.
 
 // Example:
-// i = 1 -> 2 -> 4 -> 8 -> 16 -> 32 -> 64
+// N = 16   -> 4 iterations
+// N = 32   -> 5 iterations
+// N = 64   -> 6 iterations
+// N = 128  -> 7 iterations
+// N = 1024 -> 10 iterations
 
 // Code Example:
 
@@ -54,43 +27,29 @@ for (int i = 1; i < n; i *= 2) {
     cout << i << endl;
 }
 
+// Iteration:
+// i = 1
+// i = 2
+// i = 4
+// i = 8
+// i = 16
+// i = 32 ...
+
 // Time Complexity: O(log N)
 
 // Key Points:
-// 1. The loop variable is multiplied by a
-//    constant factor in each iteration.
-// 2. The number of iterations is much smaller
-//    than N for large inputs.
-// 3. Binary Search has O(log N) complexity.
+// 1. The number of operations grows slowly.
+// 2. Each iteration multiplies or divides
+//    the value by a constant factor.
+// 3. Binary Search uses O(log N) complexity.
+// 4. O(log N) is generally more efficient
+//    than O(N) for large inputs.
 
-
-// ==========================================
-// 3. DIFFERENCE BETWEEN O(N) AND O(log N)
-// ==========================================
-
-// O(N):
-// Operations increase proportionally with N.
-
-// O(log N):
-// Operations increase logarithmically with N.
-
-// Example (N = 1024):
-// O(N)     -> 1024 operations
-// O(log N) -> 10 operations (base 2)
-
-// Conclusion:
-// O(log N) grows much slower than O(N).
-// Therefore, O(log N) is more efficient than
-// O(N) for sufficiently large input sizes.
-
+// Important:
+// i *= 2  -> O(log N)
+// i /= 2  -> O(log N) (when the loop progresses
+//                       toward its termination)
 
 // ==========================================
-// IMPORTANT REMINDER
+// END OF LOGARITHMIC COMPLEXITY
 // ==========================================
-
-// i++     -> Usually O(N)
-// i *= 2  -> Usually O(log N)
-
-// Note:
-// Always analyze the loop condition and update
-// operation before deciding the complexity.
